@@ -1,0 +1,56 @@
+name,category,type,lat,lon,street,opening days,opening hours,photo,best_for
+Tacos canasta,Tacos,Informal,19.37751436210750,-99.1822853647155,Augusto Rodin y Millet,Mon-Sun,10:00-15:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886050/Tacos_canasta_ksevpr.jpg,meal
+Ajonjoli,Dulces,Informal,19.3775521992635,-99.1822722714621,Augusto Rodin,Sun,10:00-15:00,,anytime
+Tortillería,Tortillas,Formal,19.3771990204058,-99.1824433297291,Augusto Rodin,Mon-Sun,07:00-18:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886050/La_Torti_ao5wyp.jpg,meal
+Bo,Panadería,Formal,19.3771374832822,-99.1824422248354,Augusto Rodin,Mon-Sun,08:00-20:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886050/Bo_hyfo7x.jpg,breakfast
+Café Lila,Panadería,Formal,19.3770601070460,-99.1824723021996,Augusto Rodin,Mon-Sun,08:00-20:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886050/Cafe%CC%81_Lila_qnjble.jpg,dinner
+Mashed,Papas al horno,Formal,19.3770357765421,-99.1824874443730,Augusto Rodin,Mon-Sun,13:00-21:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886051/Mashed_xyyyyb.jpg,meal
+Garnachas,Comida típica,Informal,19.3770033825308,-99.1823929578863,Augusto Rodin,Mon-Fri,13:00-21:00,,breakfast
+El Paisa,Birria,Informal,19.3770033825308,-99.1823929578863,Augusto Rodin,Sat-Sun,09:00-16:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886050/Birria_El_Paisa_jvvkto.jpg,breakfast
+Rommy,Fonda,Formal,19.3773696398178,-99.1826403916651,Gómez Farías ,Mon-Fri,10:00-17:00,,meal
+Barbacoa,Tacos,Formal,19.3773696398178,-99.1826403916651,Gómez Farías ,Sun,08:00-13:00,,breakfast
+Quesadillas,Garnachas,Informal,19.3774246732236,-99.1827141524099,Gómez Farías ,Sun,08:00-13:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886048/Garnachas_barbacoa_OK_uelijo.jpg,breakfast
+Jugos,Jugos,Informal,19.3774790740434,-99.1826960474998,Gómez Farías ,Sun,09:00-14:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886049/Jugos_La_Surtidora_uzxpeb.jpg,breakfast
+Las Monjas,Galletas,Informal,19.3777478622461,-99.1826001678569,Gómez Farías ,Sun,09:00-14:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886048/Galletas_monjas_jc4qmu.jpg,anytime
+Opera 77 /Inst. Mora,Restaurante,Formal,19.3778441981037,-99.1826631290670,Gómez Farías ,Mon-Sun,09:00-21:00,,anytime
+Pan de pueblo,Panadería,Informal,19.3776392079872,-99.1822473917902,Augusto Rodin,Mon-Sun,14:00-21:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886048/Pan_de_pueblo_OK_wcim4h.jpg,dinner
+Garnachas Iglesia,Garnachas,Informal,19.3777049949361,-99.1822145347312,Augusto Rodin,Mon-Sun,10:00-18:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886048/Garnachas_Iglesia_nxoscp.jpg,breakfast
+Aurelia,Panadería,Formal,19.3782363500986,-99.1821743015946,Augusto Rodin,Mon-Sun,09:00-17:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886047/Aurelia_pan_OK_ybyh2s.jpg,breakfast
+Kinkín,Tortas,Formal,19.3782837924386,-99.1821588788934,Augusto Rodin,Mon-Sun,08:00:20:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886050/Kinki%CC%81n_r4q13x.jpg,anytime
+Chicharrón,Charcutería,Informal,19.3783026128538,-99.1820873093568,Augusto Rodin,Sun,09:00-16:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886047/carrito_chicharro%CC%81n_nuv5vp.jpg,anytime
+Opera 77,Restaurante,Formal,19.3783565373354,-99.1818678592165,Porfirio Díaz,Mon-Sun,09:00-21:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886048/O%CC%81pera_77_ztvrur.jpg,anytime
+Jugos,Jugos,Informal,19.3788676947756,-99.1804512788973,Porfirio Díaz,Mon-Sat,09:00-14:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886046/Jugos_parque_kty00m.jpg,breakfast
+Colmena Café,Cafetería,Formal,19.3788521685663,-99.1802937458881,Porfirio Díaz,Mon-Sun,09:00-18:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886047/Colmena_cafe%CC%81_wgnfyx.jpg,breakfast
+Village Café,Restaurante,Formal,19.3794843059017,-99.1794472998208,Porfirio Díaz,Mon-Sun,09:00-22:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886047/Village_cafe%CC%81_mcalqt.jpg,breakfast
+Taquearte,Tacos,Formal,19.3800011040798,-99.1778178911550,Porfirio Díaz,Mon-Sun,10:00-01:00,,dinner
+Jenkin's Burgers,Hamburguesas,Formal,19.3800166301796,-99.1776862217742,Porfirio Díaz,Mon-Sun,13:00-21:00,,meal
+Don Polo,Tortas,Formal,19.3800742985374,-99.1775192838093,Porfirio Díaz,Mon-Sun,07:00-23:00,,meal
+Daruma,Comida japonesa,Formal,19.3801182405761,-99.1773486290472,Porfirio Díaz,Mon-Sun,12:00-22:00,,meal
+Las Barricas,Bar,Formal,19.3802154595717,-99.1770786604817,Porfirio Díaz,Mon-Sun,12:00-02:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886049/Las_Barricas_ceiqxi.jpg,dinner
+Garnachas,Garnachas,Informal,19.3798952707040,-99.1772567725229,Porfirio Díaz,Mon-Sun,10:00-17:00,,breakfast
+Vechio Faschino,Comida italiana,Formal,19.3770832006197,-99.1811869434786,Millet,Wed-Sun,13:00-23:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886049/Vecchio_m8pvss.jpg,dinner
+Conejo Negro Café,Café,Formal,19.3758622253943,-99.1827660600869,Augusto Rodin,Mon-Sat,12:00-21:00,,breakfast
+Nikola Comedor,Restaurante,Formal,19.3755882988273,-99.1828466681670,Augusto Rodin,Mon-Sat,12:00-21:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886049/Nikola_desayunos_tkz9vk.jpg,meal
+El Cactus Tacos,Restaurante,Formal,19.3755304026169,-99.1828356761560,Augusto Rodin,Mon-Sat,12:00-21:00,,meal
+Cafetería San Juan,Restaurante,Formal,19.3754137460112,-99.1828869722070,Augusto Rodin,Mon-Sat,12:00-21:00,,breakfast
+Nasty Nasty,Restaurante,Formal,19.3753593062333,-99.1829034602233,Augusto Rodin,Mon-Sat,12:00-21:00,,meal
+El Capricho,Tortas,Formal,19.3751984106430,-99.1829585488291,Augusto Rodin,Mon-Sun,12:00-18:00,,meal
+La Buena y la Mala,Mariscos,Formal,19.3752076427878,-99.1819645318806,Empresa,Mon-Sat,12:00-21:00,,meal
+El Capricho,Café,Formal,19.3747604930622,-99.1811559329434,Málaga,Mon-Sat,12:00-18:00,,breakfast
+Más de 100 Sabores,Postres,Formal,19.3746598051501,-99.1810419235027,Málaga,Mon-Sat,11:00-20:00,,anytime
+El Güero de Cádiz,Tacos,Informal,19.3743577410382,-99.1805252424069,Cádiz,Mon-Fri,13:00-16:00,,meal
+Gelateria La Romana,Postres,Formal,19.3745225033452,-99.1803966785576,Cádiz,Mon-Sat,11:00-20:00,,anytime
+Dos Tapas,Restaurante,Formal,19.3742547645036,-99.1803020749373,Extremadura,Mon-Sat,11:00-20:00,,meal
+El Campirano,Restaurante,Formal,19.3741346039068,-99.1800494641879,Extremadura,Mon-Sat,11:00-20:00,,meal
+Toks,Restaurante,Formal,19.3742054529108,-99.1793011278870,Insurgentes,Mon-Sun,09:00-21:00,,anytime
+Pane En Via,Restaurante,Formal,19.3743661282217,-99.1789873094457,Insurgentes,Mon-Sun,12:00-20:00,,meal
+L'Autrichienne,Café,Formal,19.3741118310054,-99.1797758788801,Extremadura,Mon-Sat,11:00-20:00,,breakfast
+Tortas Alex,Tortas,Informal,19.3739638070660,-99.1792997867825,Extremadura,Mon-Fri,12:00-18:00,,meal
+El Cangrego,Hamburguesas,Informal,19.3739600115787,-99.1791871340087,Extremadura,Mon-Fri,12:00-18:00,,meal
+Osare,Restaurante,Formal,19.3742522638504,-99.1795411855777,Empresa,Mon-Sat,11:00-20:00,,meal
+Mis Tres Laureles,Restaurante,Formal,19.3745293336962,-99.1797396690363,Empresa,Mon-Sat,11:00-20:00,,meal
+Santana,Bar,Formal,19.3749607520307,-99.1787566394331,Insurgentes,Wed-Sat,13:00-02:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886050/Santana_nufnhh.jpg,dinner
+Daikoku,Comida japonesa,Formal,19.3751669721142,-99.1787660271642,Insurgentes,Mon-Sat,13:00-22:00,,meal
+Bar Berlín,Bar,Formal,19.3753213207222,-99.1793950051847,Luis Carracci,Wed-Sat,13:00-02:00,https://res.cloudinary.com/oe2busw0/image/upload/v1783886049/Bar_Berli%CC%81n_wnhcym.jpg,dinner
+Taco Pub,Tacos,Formal,19.3752669191820,-99.1787566394666,Insurgentes,Mon-Sat,12:00-21:00,,dinner
+Festín Ola-lá,Tacos,Formal,19.3753453586063,-99.1787231118553,Insurgentes,Mon-Sat,12:00-21:00,,meal

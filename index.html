@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset='utf-8' />
+    <title>Mapbox Storytelling</title>
+    <meta name='viewport' content='initial-scale=1,maximum-scale=1,user-scalable=no' />
+    <link rel="icon" type="image/x-icon"
+        href="https://raw.githubusercontent.com/mapbox/assembly/publisher-staging/src/svgs/mapbox.svg">
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.9.0/mapbox-gl.js"></script>
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.9.0/mapbox-gl.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/mapbox-gl-globe-minimap@1.2.0/dist/bundle.js"></script>
+    <script src="https://unpkg.com/scrollama"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+
+        a,
+        a:hover,
+        a:visited {
+            color: #0071bc;
+        }
+
+        #map {
+            top: 0;
+            height: 100vh;
+            width: 100vw;
+            position: fixed;
+        }
+
+        #header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    text-align: center;
+    pointer-events: none;
+    box-sizing: border-box;
+    padding: 0 6vw 4vh 6vw;
+}
+
+#header p {
+    font-size: 18px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    color: #FF5F7E;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+}
+
+#header.dark {
+    background: transparent;
+    color: #fafafa;
+}
+
+#header h1 {
+    font-size: 64px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 0 0 10px 0;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.6);
+    color: #FFD84D;
+}
+
+#header h2 {
+    font-size: 26px;
+    font-weight: 400;
+    margin: 0 0 18px 0;
+    opacity: 0.9;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+    color: #FFD84D;
+}
+
+#header p {
+    font-size: 18px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    color: #FFD84D;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+    background-color: rgba(0,0,0,0.4);
+    padding: 6px 14px;
+    display: inline-block;
+    border-radius: 4px;
+}
+
+        #footer {
+            width: 100%;
+            min-height: 5vh;
+            padding-top: 2vh;
+            padding-bottom: 2vh;
+            text-align: center;
+            line-height: 25px;
+            font-size: 13px;
+            position: relative;
+            z-index: 5;
+        }
+
+        #features {
+            padding-top: 0;
+            padding-bottom: 10vh;
+        }
+
+        .hidden {
+            visibility: hidden;
+        }
+
+        .centered {
+            width: 50vw;
+            margin: 0 auto;
+        }
+
+        .lefty {
+            width: 33vw;
+            margin-left: 5vw;
+        }
+
+        .righty {
+            width: 45vw;
+            margin-left: 50vw;
+        }
+
+        .fully {
+            width: 100%;
+            margin: auto;
+        }
+
+        .light {
+            color: #444;
+            background-color: #fafafa;
+        }
+
+        .dark {
+            color: #fafafa;
+            background-color: #444;
+        }
+
+        .step {
+            padding-bottom: 50vh;
+            /* margin-bottom: 10vh; */
+            opacity: 0.25;
+        }
+
+        .step.active {
+            opacity: 0.9;
+        }
+
+        .step.photo-step {
+            opacity: 1 !important;
+        }
+
+        .step div {
+            padding: 40px 55px;
+            line-height: 30px;
+            font-size: 17px;
+        }
+
+        .step img {
+            width: 100%;
+        }
+
+        /* ---- Capítulos de foto completa (editorial) ---- */
+        .step.photo-step {
+             width: 100vw;
+             margin: 0;
+             padding-bottom: 8vh;
+             background-color: #FFD84D;
+             position: relative;
+            }
+
+        .step.photo-step .chapter {
+            position: relative;
+            height: 100vh;
+            width: 100vw;
+            padding: 2vh 10vw 6vh 10vw;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            box-sizing: border-box;
+            pointer-events: none;
+        }
+
+        #features {
+            pointer-events: none;
+        }
+
+        .step.photo-step .chapter.pos-top    { align-items: flex-start; }
+        .step.photo-step .chapter.pos-middle { align-items: center; }
+        .step.photo-step .chapter.pos-bottom { align-items: flex-end; }
+
+        .step.photo-step .chapter.pos-left   { justify-content: flex-start; }
+        .step.photo-step .chapter.pos-center { justify-content: center; }
+        .step.photo-step .chapter.pos-right  { justify-content: flex-end; }
+        .step.photo-step .photo-caption {
+            position: relative;
+            z-index: 2;
+            color: #fafafa;
+            padding: 24px 28px;
+            max-width: 560px;
+        }
+
+        .pos-left .photo-caption   { text-align: left; }
+        .pos-center .photo-caption { text-align: center; }
+        .pos-right .photo-caption  { text-align: right; }
+
+        .step.photo-step .photo-caption h3 {
+            font-size: 30px;
+            margin: 0 0 10px 0;
+            line-height: 1.15;
+            text-shadow: 0 2px 14px rgba(0,0,0,0.7);
+        }
+
+        .step.photo-step .photo-caption p {
+            font-size: 30px;
+            line-height: 34px;
+            font-weight: bold;
+            padding: 0;
+            opacity: 0.95;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+            max-width: 400px;
+        }
+        #portrait .photo-caption h3,
+        #portrait .photo-caption p {
+            color: #FF5F7E;
+        }
+        #portrait .photo-caption p {
+            margin-left: 70px;
+        }
+        #morning-1 .chapter {
+            padding-left: 3vw !important;
+        }
+        #morning-1 .photo-caption p {
+            opacity: 1;
+        }
+        #meal .photo-caption {
+            background: rgba(0,0,0,0.55);
+            border-radius: 10px;
+            padding: 20px 24px;
+        }
+
+        #intro .photo-caption p {
+            color: #4DD0FF;
+        }
+
+        .step.photo-step .photo-caption .stat-line {
+            font-size: 44px;
+            font-weight: 800;
+            display: block;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        /* ---- Tarjeta de estadísticas sobre el mapa ---- */
+        .stats-card {
+            background: rgba(15,15,15,0.82);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 14px;
+            padding: 28px 26px 22px 26px;
+            margin-top: 18px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.4);
+        }
+
+        .stats-headline {
+            font-size: 40px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .stats-sub {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            opacity: 0.65;
+            margin-bottom: 22px;
+        }
+
+        .stat-row {
+            margin: 16px 0;
+        }
+
+        .stat-row-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 6px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .stat-count {
+            font-size: 13px;
+            opacity: 0.75;
+        }
+
+        .stat-bar-track {
+            background: rgba(255,255,255,0.12);
+            border-radius: 20px;
+            height: 10px;
+            overflow: hidden;
+        }
+
+        .stat-bar-fill {
+            height: 100%;
+            border-radius: 20px;
+            background: #3FB1CE;
+        }
+
+        @media (max-width: 750px) {
+
+            .centered,
+            .lefty,
+            .righty,
+            .fully {
+                width: 90vw;
+                margin: 0 auto;
+            }
+
+            .step.photo-step .photo-caption {
+                padding: 5vh 6vw;
+                max-width: 90vw;
+            }
+
+            .step.photo-step .photo-caption h3 {
+                font-size: 24px;
+            }
+
+            .step.photo-step .photo-caption .stat-line {
+                font-size: 34px;
+            }
+            #header h1 {
+            font-size: 32px;
+        }
+
+        #header h2 {
+            font-size: 15px;
+        }
+        }
+
+        /* Fix issue on mobile browser where scroll breaks  */
+        .mapboxgl-canvas-container.mapboxgl-touch-zoom-rotate.mapboxgl-touch-drag-pan,
+        .mapboxgl-canvas-container.mapboxgl-touch-zoom-rotate.mapboxgl-touch-drag-pan .mapboxgl-canvas {
+            touch-action: unset;
+        }
+
+    #grafica-decadas-svg {
+    position: absolute;
+    bottom: 6vh;
+    right: 6vw;
+}
+    #grafica-soporte-svg {
+    position: absolute;
+    bottom: 6vh;
+    right: 6vw;
+}
+    #decades .photo-caption {
+    padding-bottom: 0;
+}
+#countries .chapter {
+    background-color: transparent;
+    padding-top: 4vh;
+}
+
+#countries .chapter h3 {
+    font-size: 24px;
+    margin: 0 0 8px 0;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+
+#countries .chapter p {
+    font-size: 16px;
+    line-height: 22px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+#countries .chapter h3 {
+    font-size: 24px;
+    margin: 0 0 8px 0;
+    color: #000;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+
+#countries .chapter p {
+    font-size: 16px;
+    line-height: 22px;
+    color: #000;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+#trivia .chapter {
+    position: relative;
+    background-color: #111;
+}
+
+#trivia .photo-caption {
+    position: absolute;
+    inset: 0;
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4vh 0;
+    pointer-events: none;
+}
+
+#trivia .photo-caption h3 {
+    margin: 0;
+    text-align: center;
+}
+
+#trivia .photo-caption p {
+    margin: 0;
+    max-width: 700px;
+    text-align: center;
+    font-size: 16px;
+    line-height: 22px;
+}
+
+#video-carta-blanca {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70vw;
+    height: 39.375vw;
+    max-height: 60vh;
+    border: 3px solid #FFD84D;
+    pointer-events: auto;
+}
+#intro .chapter::after,
+#origins .chapter::after,
+#decades .chapter::after,
+#material .chapter::after {
+    position: absolute;
+    top: 3vh;
+    right: 3vw;
+    font-size: 12px;
+    color: #fafafa;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+}
+
+#intro .chapter::after {
+    content: "Workers Leaving the Lumière Factory, 1895";
+}
+
+#origins .chapter::after {
+    content: "The Champion, Charles Chaplin, 1910";
+}
+
+#decades .chapter::after {
+    content: "Battleship Potemkin, Sergei Eisenstein, 1925";
+}
+
+#material .chapter::after {
+    content: "El Compadre Mendoza, Fernando de Fuentes, 1933";
+}
+    </style>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+
+    <div id="map"></div>
+    <div id="story"></div>
+
+    <script src="./config.js"></script>
+    <script>
+        var initLoad = true;
+        var layerTypes = {
+            'fill': ['fill-opacity'],
+            'line': ['line-opacity'],
+            'circle': ['circle-opacity', 'circle-stroke-opacity'],
+            'symbol': ['icon-opacity', 'text-opacity'],
+            'raster': ['raster-opacity'],
+            'fill-extrusion': ['fill-extrusion-opacity'],
+            'heatmap': ['heatmap-opacity']
+        }
+
+        var alignments = {
+            'left': 'lefty',
+            'center': 'centered',
+            'right': 'righty',
+            'full': 'fully'
+        }
+
+        function getLayerPaintType(layer) {
+            var layerType = map.getLayer(layer).type;
+            return layerTypes[layerType];
+        }
+
+        function setLayerOpacity(layer) {
+            var paintProps = getLayerPaintType(layer.layer);
+            paintProps.forEach(function (prop) {
+                var options = {};
+                if (layer.duration) {
+                    var transitionProp = prop + "-transition";
+                    options = { "duration": layer.duration };
+                    map.setPaintProperty(layer.layer, transitionProp, options);
+                }
+                map.setPaintProperty(layer.layer, prop, layer.opacity, options);
+            });
+        }
+
+        var story = document.getElementById('story');
+        var features = document.createElement('div');
+        features.setAttribute('id', 'features');
+
+        var header = document.createElement('div');
+
+        if (config.title) {
+            var titleText = document.createElement('h1');
+            titleText.innerText = config.title;
+            header.appendChild(titleText);
+        }
+
+        if (config.subtitle) {
+            var subtitleText = document.createElement('h2');
+            subtitleText.innerText = config.subtitle;
+            header.appendChild(subtitleText);
+        }
+
+        if (config.byline) {
+            var bylineText = document.createElement('p');
+            bylineText.innerText = config.byline;
+            header.appendChild(bylineText);
+        }
+
+        if (header.innerText.length > 0) {
+            header.classList.add(config.theme);
+            header.setAttribute('id', 'header');
+            story.appendChild(header);
+        }
+
+        config.chapters.forEach((record, idx) => {
+            var container = document.createElement('div');
+            var chapter = document.createElement('div');
+            chapter.classList.add('chapter');
+
+            if (record.photoFull) {
+                // ---- Capítulo de foto completa (editorial) ----
+                container.classList.add('photo-step');
+                if (record.image) {
+                    chapter.style.backgroundImage = "url('" + record.image + "')";
+                    chapter.style.backgroundPosition = record.imagePosition || 'center';
+                }
+
+                var pos = (record.textPosition || 'bottom-left').split('-');
+                var vMap = { top: 'pos-top', middle: 'pos-middle', bottom: 'pos-bottom' };
+                var hMap = { left: 'pos-left', center: 'pos-center', right: 'pos-right' };
+                chapter.classList.add(vMap[pos[0]] || 'pos-bottom');
+                chapter.classList.add(hMap[pos[1]] || 'pos-left');
+
+                var caption = document.createElement('div');
+                caption.classList.add('photo-caption');
+
+                if (record.statLine) {
+                    var statLine = document.createElement('span');
+                    statLine.classList.add('stat-line');
+                    statLine.innerText = record.statLine;
+                    caption.appendChild(statLine);
+                }
+
+                if (record.title) {
+                    var title = document.createElement('h3');
+                    title.innerText = record.title;
+                    caption.appendChild(title);
+                }
+
+                if (record.description) {
+                    var storyText = document.createElement('p');
+                    storyText.innerHTML = record.description;
+                    caption.appendChild(storyText);
+                }
+
+                chapter.appendChild(caption);
+            } else {
+                // ---- Capítulo estándar (texto / mapa / stats) ----
+                if (record.title) {
+                    var title = document.createElement('h3');
+                    title.innerText = record.title;
+                    chapter.appendChild(title);
+                }
+
+                if (record.image) {
+                    var image = new Image();
+                    image.src = record.image;
+                    chapter.appendChild(image);
+                }
+
+                if (record.description) {
+                    var storyText = document.createElement('p');
+                    storyText.innerHTML = record.description;
+                    chapter.appendChild(storyText);
+                }
+
+                if (record.statsHTML) {
+                    var statsWrap = document.createElement('div');
+                    statsWrap.classList.add('stats-card');
+                    statsWrap.innerHTML = record.statsHTML;
+                    chapter.appendChild(statsWrap);
+                }
+
+                chapter.classList.add(config.theme);
+                container.classList.add(alignments[record.alignment] || 'centered');
+            }
+
+            container.setAttribute('id', record.id);
+            container.classList.add('step');
+            if (idx === 0) {
+                container.classList.add('active');
+            }
+
+            container.appendChild(chapter);
+            if (record.hidden) {
+                container.classList.add('hidden');
+            }
+            features.appendChild(container);
+        });
+
+        story.appendChild(features);
+
+        var footer = document.createElement('div');
+
+        if (config.footer) {
+            var footerText = document.createElement('p');
+            footerText.innerHTML = config.footer;
+            footer.appendChild(footerText);
+        }
+
+        if (footer.innerText.length > 0) {
+            footer.classList.add(config.theme);
+            footer.setAttribute('id', 'footer');
+            story.appendChild(footer);
+        }
+
+        mapboxgl.accessToken = config.accessToken;
+
+        var map = new mapboxgl.Map({
+            container: 'map',
+            style: config.style,
+            center: config.chapters[0].location.center,
+            zoom: config.chapters[0].location.zoom,
+            bearing: config.chapters[0].location.bearing,
+            pitch: config.chapters[0].location.pitch,
+            interactive: false,
+            projection: config.projection,
+            renderWorldCopies: false
+        });
+
+        // Create a inset map if enabled in config.js
+        if (config.inset) {
+            map.addControl(
+                new GlobeMinimap({ ...config.insetOptions }),
+                config.insetPosition
+            );
+        }
+
+        if (config.showMarkers) {
+            var marker = new mapboxgl.Marker({ color: config.markerColor });
+            marker.setLngLat(config.chapters[0].location.center).addTo(map);
+        }
+
+        // instantiate the scrollama
+        var scroller = scrollama();
+
+
+        map.on("load", function () {
+            if (config.use3dTerrain) {
+                map.addSource('mapbox-dem', {
+                    'type': 'raster-dem',
+                    'url': 'mapbox://mapbox.mapbox-terrain-dem-v1',
+                    'tileSize': 512,
+                    'maxzoom': 14
+                });
+                // add the DEM source as a terrain layer with exaggerated height
+                map.setTerrain({ 'source': 'mapbox-dem', 'exaggeration': 1.5 });
+
+                // add a sky layer that will show when the map is highly pitched
+                map.addLayer({
+                    'id': 'sky',
+                    'type': 'sky',
+                    'paint': {
+                        'sky-type': 'atmosphere',
+                        'sky-atmosphere-sun': [0.0, 0.0],
+                        'sky-atmosphere-sun-intensity': 15
+                    }
+                });
+            };
+
+            // setup the instance, pass callback functions
+            scroller
+                .setup({
+                    step: '.step',
+                    offset: 0.5,
+                    progress: true
+                })
+                .onStepEnter(async response => {
+                    var current_chapter = config.chapters.findIndex(chap => chap.id === response.element.id);
+                    var chapter = config.chapters[current_chapter];
+
+                    response.element.classList.add('active');
+                    map[chapter.mapAnimation || 'flyTo'](chapter.location);
+
+                    if (config.showMarkers) {
+                        marker.setLngLat(chapter.location.center);
+                    }
+                    if (chapter.onChapterEnter.length > 0) {
+                        chapter.onChapterEnter.forEach(setLayerOpacity);
+                    }
+                    if (chapter.callback) {
+                        window[chapter.callback]();
+                    }
+                    if (chapter.rotateAnimation) {
+                        map.once('moveend', () => {
+                            const rotateNumber = map.getBearing();
+                            map.rotateTo(rotateNumber + 180, {
+                                duration: 30000, easing: function (t) {
+                                    return t;
+                                }
+                            });
+                        });
+                    }
+                    if (config.auto) {
+                        var next_chapter = (current_chapter + 1) % config.chapters.length;
+                        map.once('moveend', () => {
+                            document.querySelectorAll('[data-scrollama-index="' + next_chapter.toString() + '"]')[0].scrollIntoView();
+                        });
+                    }
+                })
+                .onStepExit(response => {
+                    var chapter = config.chapters.find(chap => chap.id === response.element.id);
+                    response.element.classList.remove('active');
+                    if (chapter.onChapterExit.length > 0) {
+                        chapter.onChapterExit.forEach(setLayerOpacity);
+                    }
+                });
+
+
+            if (config.auto) {
+                document.querySelectorAll('[data-scrollama-index="0"]')[0].scrollIntoView();
+            }
+        });    
+
+function dibujarGraficaDecadas() {
+    if (document.getElementById('grafica-decadas-svg')) {
+        return;
+    }
+
+    var contenedor = document.querySelector('#decades .chapter');
+
+    var svg = d3.select(contenedor)
+        .append('svg')
+        .attr('id', 'grafica-decadas-svg')
+        .attr('width', 700)
+        .attr('height', 420);
+
+    d3.csv('peliculas_por_decada_d3.csv').then(function(datos) {
+        var margen = {top: 10, right: 10, bottom: 30, left: 10};
+        var ancho = 700 - margen.left - margen.right;
+        var alto = 420 - margen.top - margen.bottom;
+
+        var escalaX = d3.scaleBand()
+            .domain(datos.map(function(d) { return d.decada; }))
+            .range([0, ancho])
+            .padding(0.2);
+
+        var escalaY = d3.scaleLinear()
+            .domain([0, d3.max(datos, function(d) { return +d.cantidad; })])
+            .range([alto, 0]);
+
+        var g = svg.append('g')
+            .attr('transform', 'translate(' + margen.left + ',' + margen.top + ')');
+
+        g.selectAll('rect')
+            .data(datos)
+            .enter()
+            .append('rect')
+            .attr('x', function(d) { return escalaX(d.decada); })
+            .attr('y', function(d) { return escalaY(+d.cantidad); })
+            .attr('width', escalaX.bandwidth())
+            .attr('height', function(d) { return alto - escalaY(+d.cantidad); })
+            .attr('fill', '#FFD84D');
+
+        var ejeX = g.append('g')
+            .attr('transform', 'translate(0,' + alto + ')')
+            .call(d3.axisBottom(escalaX));
+
+        ejeX.selectAll('line, path')
+            .attr('stroke', '#fafafa');
+
+        ejeX.selectAll('text')
+            .attr('fill', '#fafafa')
+            .attr('stroke', '#000')
+            .attr('stroke-width', '3px')
+            .attr('paint-order', 'stroke')
+            .style('font-size', '20px')
+            .style('font-weight', 'bold');
+    });
+}
+
+function dibujarMapaPaises() {
+    if (map.getSource('paises-cineteca')) {
+        return;
+    }
+
+    d3.csv('paises_para_mapa.csv').then(function(datos) {
+        var geojson = {
+            type: 'FeatureCollection',
+            features: datos.map(function(d) {
+                return {
+                    type: 'Feature',
+                    geometry: {
+                        type: 'Point',
+                        coordinates: [+d.lon, +d.lat]
+                    },
+                    properties: {
+                        pais: d.pais,
+                        cantidad: +d.cantidad
+                    }
+                };
+            })
+        };
+
+        map.addSource('paises-cineteca', {
+            type: 'geojson',
+            data: geojson
+        });
+
+        map.addLayer({
+            id: 'paises-cineteca-circles',
+            type: 'circle',
+            source: 'paises-cineteca',
+            paint: {
+                'circle-radius': [
+                    'interpolate', ['linear'], ['sqrt', ['get', 'cantidad']],
+                    1, 3,
+                    101, 55
+                ],
+                'circle-color': '#FFD84D',
+                'circle-opacity': 0.7,
+                'circle-stroke-width': 1,
+                'circle-stroke-color': '#000'
+            }
+        });
+        var popup = new mapboxgl.Popup({
+        closeButton: false,
+        closeOnClick: false
+    });
+
+    map.on('mouseenter', 'paises-cineteca-circles', function(e) {
+        map.getCanvas().style.cursor = 'pointer';
+        var props = e.features[0].properties;
+        popup.setLngLat(e.features[0].geometry.coordinates)
+            .setHTML('<strong>' + props.pais + '</strong><br>' + props.cantidad + ' titles')
+            .addTo(map);
+    });
+
+    map.on('mouseleave', 'paises-cineteca-circles', function() {
+        map.getCanvas().style.cursor = '';
+        popup.remove();
+    });
+    });
+}
+
+function dibujarGraficaSoporte() {
+    if (document.getElementById('grafica-soporte-svg')) {
+        return;
+    }
+
+    var contenedor = document.querySelector('#material .chapter');
+
+    var svg = d3.select(contenedor)
+        .append('svg')
+        .attr('id', 'grafica-soporte-svg')
+        .attr('width', 700)
+        .attr('height', 420);
+
+    d3.csv('soporte_por_decada.csv').then(function(datos) {
+        var margen = {top: 10, right: 10, bottom: 30, left: 10};
+        var ancho = 700 - margen.left - margen.right;
+        var alto = 420 - margen.top - margen.bottom;
+
+        var claves = ['Acetato', 'Poliester', 'Nitrato'];
+        var colores = {'Acetato': '#FFD84D', 'Poliester': '#4DD0FF', 'Nitrato': '#FF5F7E'};
+
+        var apilado = d3.stack().keys(claves)(datos);
+
+        var escalaX = d3.scaleBand()
+            .domain(datos.map(function(d) { return d.decada; }))
+            .range([0, ancho])
+            .padding(0.2);
+
+        var maximo = d3.max(apilado[apilado.length - 1], function(d) { return d[1]; });
+        var escalaY = d3.scaleLinear()
+            .domain([0, maximo])
+            .range([alto, 0]);
+
+        var g = svg.append('g')
+            .attr('transform', 'translate(' + margen.left + ',' + margen.top + ')');
+
+        g.selectAll('g.capa')
+            .data(apilado)
+            .enter()
+            .append('g')
+            .attr('class', 'capa')
+            .attr('fill', function(d) { return colores[d.key]; })
+            .selectAll('rect')
+            .data(function(d) { return d; })
+            .enter()
+            .append('rect')
+            .attr('x', function(d) { return escalaX(d.data.decada); })
+            .attr('y', function(d) { return escalaY(d[1]); })
+            .attr('height', function(d) { return escalaY(d[0]) - escalaY(d[1]); })
+            .attr('width', escalaX.bandwidth());
+
+        var ejeX = g.append('g')
+            .attr('transform', 'translate(0,' + alto + ')')
+            .call(d3.axisBottom(escalaX));
+
+        ejeX.selectAll('line, path')
+            .attr('stroke', '#fafafa');
+
+        ejeX.selectAll('text')
+            .attr('fill', '#fafafa')
+            .attr('stroke', '#000')
+            .attr('stroke-width', '3px')
+            .attr('paint-order', 'stroke')
+            .style('font-size', '14px')
+            .style('font-weight', 'bold');
+            var leyenda = g.append('g')
+            .attr('transform', 'translate(0, -10)');
+
+        var itemsLeyenda = [
+            {nombre: 'Acetate', color: colores['Acetato']},
+            {nombre: 'Polyester', color: colores['Poliester']},
+            {nombre: 'Nitrate', color: colores['Nitrato']}
+        ];
+
+        itemsLeyenda.forEach(function(item, i) {
+            var fila = leyenda.append('g')
+                .attr('transform', 'translate(' + (i * 130) + ', 0)');
+
+            fila.append('rect')
+                .attr('width', 14)
+                .attr('height', 14)
+                .attr('fill', item.color);
+
+            fila.append('text')
+                .attr('x', 20)
+                .attr('y', 12)
+                .attr('fill', '#fafafa')
+                .style('font-size', '13px')
+                .style('font-weight', 'bold')
+                .text(item.nombre);
+        });
+    });
+}
+function insertarVideoCartaBlanca() {
+    if (document.getElementById('video-carta-blanca')) {
+        return;
+    }
+
+    var contenedor = document.querySelector('#trivia .chapter');
+
+    var iframe = document.createElement('iframe');
+    iframe.id = 'video-carta-blanca';
+    iframe.src = 'https://www.youtube.com/embed/psKZjWr9eWo';
+    iframe.setAttribute('frameborder', '0');
+    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+    iframe.setAttribute('allowfullscreen', '');
+
+    contenedor.appendChild(iframe);
+}
+    </script>
+
+</body>
+
+</html>
