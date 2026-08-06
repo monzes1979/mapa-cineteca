@@ -12,10 +12,14 @@
     <script src="https://cdn.jsdelivr.net/npm/mapbox-gl-globe-minimap@1.2.0/dist/bundle.js"></script>
     <script src="https://unpkg.com/scrollama"></script>
     <style>
+        html {
+    overscroll-behavior: none;
+}
         body {
             margin: 0;
             padding: 0;
             font-family: sans-serif;
+            overscroll-behavior: none;
         }
 
         a,
@@ -51,7 +55,6 @@
 #header p {
     font-size: 18px;
     letter-spacing: 2px;
-    text-transform: uppercase;
     opacity: 0.8;
     color: #FF5F7E;
     text-shadow: 0 2px 12px rgba(0,0,0,0.6);
@@ -72,8 +75,8 @@
 }
 
 #header h2 {
-    font-size: 26px;
-    font-weight: 400;
+    font-size: 58px;
+    font-weight: 800;
     margin: 0 0 18px 0;
     opacity: 0.9;
     text-shadow: 0 2px 12px rgba(0,0,0,0.6);
@@ -81,9 +84,8 @@
 }
 
 #header p {
-    font-size: 18px;
+    font-size: 22px;
     letter-spacing: 2px;
-    text-transform: uppercase;
     opacity: 0.8;
     color: #FFD84D;
     text-shadow: 0 2px 12px rgba(0,0,0,0.6);
@@ -107,7 +109,7 @@
 
         #features {
             padding-top: 0;
-            padding-bottom: 10vh;
+            padding-bottom: 0vh;
         }
 
         .hidden {
@@ -204,30 +206,29 @@
         .step.photo-step .photo-caption {
             position: relative;
             z-index: 2;
-            color: #fafafa;
-            padding: 24px 28px;
-            max-width: 560px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 420px;
         }
 
-        .pos-left .photo-caption   { text-align: left; }
-        .pos-center .photo-caption { text-align: center; }
-        .pos-right .photo-caption  { text-align: right; }
+        .pos-left .photo-caption   { align-items: flex-start; }
+        .pos-center .photo-caption { align-items: center; }
+        .pos-right .photo-caption  { align-items: flex-end; }
 
         .step.photo-step .photo-caption h3 {
-            font-size: 30px;
-            margin: 0 0 10px 0;
-            line-height: 1.15;
-            text-shadow: 0 2px 14px rgba(0,0,0,0.7);
-        }
-
-        .step.photo-step .photo-caption p {
-            font-size: 30px;
-            line-height: 34px;
-            font-weight: bold;
-            padding: 0;
-            opacity: 0.95;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.7);
-            max-width: 400px;
+            display: inline-block;
+            background: #FFD84D;
+            color: #2b2100;
+            font-size: 21px;
+            font-weight: 700;
+            margin: 0;
+            padding: 12px 18px;
+            border-radius: 6px;
+            transform: rotate(1deg);
+            box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+            line-height: 1.2;
+            max-width: 340px;
         }
         #portrait .photo-caption h3,
         #portrait .photo-caption p {
@@ -253,11 +254,31 @@
         }
 
         .step.photo-step .photo-caption .stat-line {
-            font-size: 44px;
+            display: inline-block;
+            background: #fff;
+            color: #111;
+            font-size: 30px;
             font-weight: 800;
-            display: block;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transform: rotate(-2deg);
+            box-shadow: 0 2px 0 rgba(0,0,0,0.15);
             line-height: 1;
-            margin-bottom: 6px;
+        }
+
+        .step.photo-step .photo-caption p {
+            display: inline-block;
+            background: #fff;
+            color: #333;
+            font-size: 17px;
+            font-weight: 400;
+            margin: 0;
+            padding: 14px 18px;
+            border-radius: 6px;
+            transform: rotate(-1deg);
+            box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+            line-height: 1.5;
+            max-width: 380px;
         }
 
         /* ---- Tarjeta de estadísticas sobre el mapa ---- */
@@ -331,19 +352,25 @@
                 margin: 0 auto;
             }
 
-            .step.photo-step .photo-caption {
-                padding: 5vh 6vw;
-                max-width: 90vw;
-            }
+        .step.photo-step .photo-caption {
+            padding: 5vh 6vw;
+            max-width: 90vw;
+        }
 
-            .step.photo-step .photo-caption h3 {
-                font-size: 24px;
-            }
-
-            .step.photo-step .photo-caption .stat-line {
-                font-size: 34px;
-            }
-            #header h1 {
+        .step.photo-step .photo-caption h3 {
+            font-size: 22px;
+        }
+            
+        .step.photo-step .photo-caption .stat-line {
+            font-size: 32px;
+        }
+            
+        .step.photo-step .photo-caption p {
+            font-size: 15px;
+            line-height: 21px;
+        }
+        
+        #header h1 {
             font-size: 32px;
         }
 
@@ -365,8 +392,8 @@
 }
     #grafica-soporte-svg {
     position: absolute;
-    bottom: 6vh;
-    right: 6vw;
+    bottom: 0vh;
+    right: 3vw;
 }
     #decades .photo-caption {
     padding-bottom: 0;
@@ -374,6 +401,11 @@
 #countries .chapter {
     background-color: transparent;
     padding-top: 4vh;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
 }
 
 #countries .chapter h3 {
@@ -400,6 +432,25 @@
     color: #000;
     text-shadow: 0 2px 8px rgba(0,0,0,0.8);
 }
+
+#material .chapter {
+    padding-left: 2vw;
+    padding-bottom: 12vh;
+}
+
+#origins .chapter {
+    padding-right: 3vw;
+}
+
+#decades .chapter {
+    padding-left: 3vw;
+    padding-bottom: 11vh;
+}
+
+#riot .chapter {
+    padding-left: 3vw;
+}
+
 #trivia .chapter {
     position: relative;
     background-color: #111;
@@ -441,6 +492,51 @@
     border: 3px solid #FFD84D;
     pointer-events: auto;
 }
+#catalog .chapter { pointer-events: auto; }
+
+.catalog-panel {
+    background: rgba(0,0,0,0.7);
+    border-radius: 10px;
+    padding: 24px 28px;
+    max-width: 640px;
+    max-height: 78vh;
+    overflow-y: auto;
+    pointer-events: auto;
+}
+
+.catalog-decades, .catalog-letters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.catalog-btn-decada, .catalog-btn-letra {
+    background: transparent;
+    color: #FFD84D;
+    border: 1px solid #FFD84D;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.catalog-btn-decada:hover, .catalog-btn-letra:hover {
+    background: #FFD84D;
+    color: #111;
+}
+
+.catalog-titles {
+    margin-top: 4px;
+}
+
+.catalog-title-row {
+    color: #fafafa;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 4px 0;
+    padding: 0;
+}
 #intro .chapter::after,
 #origins .chapter::after,
 #decades .chapter::after,
@@ -453,21 +549,64 @@
     text-shadow: 0 1px 4px rgba(0,0,0,0.8);
 }
 
+#intro .chapter::after,
+#origins .chapter::after,
+#opening .chapter::after,
+#decades .chapter::after,
+#material .chapter::after,
+#fire .chapter::after,
+#vinegar .chapter::after,
+#riot .chapter::after,
+#market .chapter::after,
+#catalog .chapter::after {
+    position: absolute;
+    top: 3vh;
+    right: 3vw;
+    font-size: 16px;
+    color: #fafafa;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+}
+
 #intro .chapter::after {
-    content: "Workers Leaving the Lumière Factory, 1895";
+    content: "Workers Leaving the Lumière Factory, 1895, France";
 }
 
 #origins .chapter::after {
-    content: "The Champion, Charles Chaplin, 1910";
+    content: "The Champion, Charles Chaplin, 1910, United States";
+}
+
+#opening .chapter::after {
+    content: "El Compadre Mendoza, Fernando de Fuentes, 1933, Mexico";
 }
 
 #decades .chapter::after {
-    content: "Battleship Potemkin, Sergei Eisenstein, 1925";
+    content: "Battleship Potemkin, Sergei Eisenstein, 1925, Soviet Union";
 }
 
 #material .chapter::after {
-    content: "El Compadre Mendoza, Fernando de Fuentes, 1933";
+    content: "Citizen Kane, Orson Welles, 1941, United States";
 }
+
+#fire .chapter::after {
+    content: "Los Olvidados, Luis Buñuel, 1950, Mexico";
+}
+
+#vinegar .chapter::after {
+    content: "Red Beard, Akira Kurosawa, 1964, Japan";
+}
+
+#riot .chapter::after {
+    content: "A Clockwork Orange, Stanley Kubrick, 1971, United Kingdom";
+}
+
+#market .chapter::after {
+    content: "Frida, Naturaleza Viva, Paul Leduc, 1983, Mexico";
+}
+
+#catalog .chapter::after {
+    content: "Gravity, Alfonso Cuarón, 2013, United States / United Kingdom";
+}
+
     </style>
     <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
@@ -856,26 +995,47 @@ function dibujarMapaPaises() {
                 'circle-stroke-color': '#000'
             }
         });
+
         var popup = new mapboxgl.Popup({
-        closeButton: false,
-        closeOnClick: false
-    });
+            closeButton: false,
+            closeOnClick: false
+        });
 
-    map.on('mouseenter', 'paises-cineteca-circles', function(e) {
-        map.getCanvas().style.cursor = 'pointer';
-        var props = e.features[0].properties;
-        popup.setLngLat(e.features[0].geometry.coordinates)
-            .setHTML('<strong>' + props.pais + '</strong><br>' + props.cantidad + ' titles')
-            .addTo(map);
-    });
+        map.on('mousemove', function(e) {
+            var caja = [
+                [e.point.x - 15, e.point.y - 15],
+                [e.point.x + 15, e.point.y + 15]
+            ];
+            var candidatos = map.queryRenderedFeatures(caja, { layers: ['paises-cineteca-circles'] });
 
-    map.on('mouseleave', 'paises-cineteca-circles', function() {
-        map.getCanvas().style.cursor = '';
-        popup.remove();
-    });
+            if (candidatos.length === 0) {
+                map.getCanvas().style.cursor = '';
+                popup.remove();
+                return;
+            }
+
+            var masCercano = null;
+            var distanciaMinima = Infinity;
+
+            candidatos.forEach(function(feature) {
+                var puntoPantalla = map.project(feature.geometry.coordinates);
+                var dx = puntoPantalla.x - e.point.x;
+                var dy = puntoPantalla.y - e.point.y;
+                var distancia = Math.sqrt(dx * dx + dy * dy);
+                if (distancia < distanciaMinima) {
+                    distanciaMinima = distancia;
+                    masCercano = feature;
+                }
+            });
+
+            map.getCanvas().style.cursor = 'pointer';
+            var props = masCercano.properties;
+            popup.setLngLat(masCercano.geometry.coordinates)
+                .setHTML('<strong>' + props.pais + '</strong><br>' + props.cantidad + ' titles')
+                .addTo(map);
+        });
     });
 }
-
 function dibujarGraficaSoporte() {
     if (document.getElementById('grafica-soporte-svg')) {
         return;
@@ -890,7 +1050,7 @@ function dibujarGraficaSoporte() {
         .attr('height', 420);
 
     d3.csv('soporte_por_decada.csv').then(function(datos) {
-        var margen = {top: 10, right: 10, bottom: 30, left: 10};
+        var margen = {top: 40, right: 10, bottom: 30, left: 10};
         var ancho = 700 - margen.left - margen.right;
         var alto = 420 - margen.top - margen.bottom;
 
@@ -942,7 +1102,7 @@ function dibujarGraficaSoporte() {
             .style('font-size', '14px')
             .style('font-weight', 'bold');
             var leyenda = g.append('g')
-            .attr('transform', 'translate(0, -10)');
+            .attr('transform', 'translate(320, -40)');
 
         var itemsLeyenda = [
             {nombre: 'Acetate', color: colores['Acetato']},
@@ -955,18 +1115,63 @@ function dibujarGraficaSoporte() {
                 .attr('transform', 'translate(' + (i * 130) + ', 0)');
 
             fila.append('rect')
-                .attr('width', 14)
-                .attr('height', 14)
+                .attr('width', 18)
+                .attr('height', 18)
                 .attr('fill', item.color);
 
             fila.append('text')
-                .attr('x', 20)
-                .attr('y', 12)
+                .attr('x', 26)
+                .attr('y', 15)
                 .attr('fill', '#fafafa')
-                .style('font-size', '13px')
+                .style('font-size', '16px')
                 .style('font-weight', 'bold')
                 .text(item.nombre);
         });
+        apilado[2].forEach(function(d) {
+            var valor = d[1] - d[0];
+            if (valor > 0) {
+                var cx = escalaX(d.data.decada) + escalaX.bandwidth() / 2;
+                var cy = escalaY(d[1]);
+                g.append('circle')
+                    .attr('cx', cx)
+                    .attr('cy', cy)
+                    .attr('r', 4)
+                    .attr('fill', '#FF5F7E');
+            }
+        });
+
+        var primerNitrato = apilado[2].find(function(d) { return (d[1] - d[0]) > 0; });
+
+        if (primerNitrato) {
+            var xNitrato = escalaX(primerNitrato.data.decada) + escalaX.bandwidth() / 2;
+            var yNitrato = escalaY(primerNitrato[1]);
+            var xEtiqueta = xNitrato + 60;
+            var yEtiqueta = 55;
+
+            var curva = 'M ' + xNitrato + ',' + yNitrato + ' Q ' + xNitrato + ',' + (yEtiqueta + 20) + ' ' + xEtiqueta + ',' + yEtiqueta;
+            g.append('path')
+                .attr('d', curva)
+                .attr('fill', 'none')
+                .attr('stroke', '#FF5F7E')
+                .attr('stroke-width', 2);
+
+            var etiqueta = g.append('g')
+                .attr('transform', 'translate(' + (xEtiqueta + 8) + ',' + (yEtiqueta - 16) + ') rotate(-1)');
+
+            etiqueta.append('rect')
+                .attr('width', 230)
+                .attr('height', 30)
+                .attr('rx', 6)
+                .attr('fill', '#fff');
+
+            etiqueta.append('text')
+                .attr('x', 12)
+                .attr('y', 20)
+                .attr('fill', '#111')
+                .style('font-size', '14px')
+                .style('font-weight', 'bold')
+                .text('Nitrate — fed the 1982 fire');
+        }
     });
 }
 function insertarVideoCartaBlanca() {
@@ -984,6 +1189,92 @@ function insertarVideoCartaBlanca() {
     iframe.setAttribute('allowfullscreen', '');
 
     contenedor.appendChild(iframe);
+}
+function inicializarCatalogo() {
+    if (document.getElementById('catalogo-panel')) {
+        return;
+    }
+
+    var contenedor = document.querySelector('#catalog .chapter');
+
+    var panel = document.createElement('div');
+    panel.id = 'catalogo-panel';
+    panel.className = 'catalog-panel';
+
+    var decadesEl = document.createElement('div');
+    decadesEl.className = 'catalog-decades';
+
+    var lettersEl = document.createElement('div');
+    lettersEl.className = 'catalog-letters';
+
+    var titlesEl = document.createElement('div');
+    titlesEl.className = 'catalog-titles';
+
+    panel.appendChild(decadesEl);
+    panel.appendChild(lettersEl);
+    panel.appendChild(titlesEl);
+    contenedor.appendChild(panel);
+
+    d3.csv('catalogo.csv').then(function(datos) {
+        var porBucket = {};
+
+        datos.forEach(function(d) {
+            if (d.bucket === 'Sin fecha registrada') {
+                return;
+            }
+            porBucket[d.bucket] = porBucket[d.bucket] || {};
+            porBucket[d.bucket][d.letra] = porBucket[d.bucket][d.letra] || [];
+            porBucket[d.bucket][d.letra].push(d);
+        });
+
+        var buckets = Object.keys(porBucket).sort(function(a, b) {
+            var na = parseInt(a);
+            var nb = parseInt(b);
+            if (isNaN(na) && isNaN(nb)) return 0;
+            if (isNaN(na)) return 1;
+            if (isNaN(nb)) return -1;
+            return na - nb;
+        });
+
+        buckets.forEach(function(bucket) {
+            var total = Object.keys(porBucket[bucket]).reduce(function(sum, letra) {
+                return sum + porBucket[bucket][letra].length;
+            }, 0);
+
+            var btn = document.createElement('button');
+            btn.className = 'catalog-btn-decada';
+            btn.textContent = bucket + ' (' + total + ')';
+            btn.onclick = function() { mostrarLetras(bucket); };
+            decadesEl.appendChild(btn);
+        });
+
+        function mostrarLetras(bucket) {
+            lettersEl.innerHTML = '';
+            titlesEl.innerHTML = '';
+            var letras = Object.keys(porBucket[bucket]).sort();
+            letras.forEach(function(letra) {
+                var btn = document.createElement('button');
+                btn.className = 'catalog-btn-letra';
+                btn.textContent = letra + ' (' + porBucket[bucket][letra].length + ')';
+                btn.onclick = function() { mostrarTitulos(bucket, letra); };
+                lettersEl.appendChild(btn);
+            });
+        }
+
+        function mostrarTitulos(bucket, letra) {
+            titlesEl.innerHTML = '';
+            porBucket[bucket][letra].forEach(function(d) {
+                var fila = document.createElement('p');
+                fila.className = 'catalog-title-row';
+                var partes = [d.titulo];
+                if (d.director) partes.push(d.director);
+                if (d.pais) partes.push(d.pais);
+                if (d.anio) partes.push(d.anio);
+                fila.textContent = partes.join(' — ');
+                titlesEl.appendChild(fila);
+            });
+        }
+    });
 }
     </script>
 
